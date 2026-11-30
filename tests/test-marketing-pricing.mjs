@@ -51,3 +51,11 @@ assert.ok(!/\$\d|Early access|Request access/.test(page), "prices, chips and cal
 assert.ok(!/fetch\(/.test(fs.readFileSync(new URL("../components/marketing/Waitlist.tsx", import.meta.url), "utf8")));
 assert.ok(page.includes("const SHOW_WAITLIST = false;"), "waitlist must stay hidden until a real backend exists");
 console.log("marketing: ok");
+
+assert.ok(page.includes('href="/docs/opportunities/"'), "the marketing navigation links to the guide");
+const opportunitiesGuide = fs.readFileSync(new URL("../app/docs/opportunities/page.tsx", import.meta.url), "utf8");
+assert.match(opportunitiesGuide, /is not generally available/);
+assert.match(opportunitiesGuide, /Access from the site’s signed-in CLI and MCP is planned/);
+assert.match(opportunitiesGuide, /Actual charges come from X/);
+assert.match(opportunitiesGuide, /post it yourself on X/);
+assert.match(opportunitiesGuide, /docs\/opportunities-pilot\.md/);
