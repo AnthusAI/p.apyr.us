@@ -26,3 +26,8 @@ Feature: Papyrus marketing site at the root
   Scenario: The marketing styles are scoped
     Given the marketing stylesheet
     Then every rule is under the "papyrus-marketing" wrapper and none targets body or html
+
+  Scenario: The product site describes Opportunities without implying availability
+    Given the Opportunities guide on the product site
+    Then it distinguishes the available pilot from the planned newsroom inbox and agent access
+    And it explains the search allowance and that editors post manually
