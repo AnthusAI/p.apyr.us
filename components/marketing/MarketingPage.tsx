@@ -48,6 +48,7 @@ export function MarketingPage() {
             <a href="#newsroom">The newsroom</a>
             <a href="#pricing">Pricing</a>
             <a href="#faq">FAQ</a>
+            <a href="/docs/opportunities/">Opportunities guide</a>
             <a href="https://read.p.apyr.us">Read the newspaper</a>
           </div>
         </nav>
