@@ -59,3 +59,7 @@ assert.match(opportunitiesGuide, /Access from the site’s signed-in CLI and MCP
 assert.match(opportunitiesGuide, /Actual charges come from X/);
 assert.match(opportunitiesGuide, /post it yourself on X/);
 assert.match(opportunitiesGuide, /docs\/opportunities-pilot\.md/);
+
+assert.match(opportunitiesGuide, /Administration → Announcements → Opportunities search/);
+assert.match(opportunitiesGuide, /current search results appear in the newsroom/);
+assert.match(opportunitiesGuide, /Private saves and dismissals in the ranked inbox are still in development/);

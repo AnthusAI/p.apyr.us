@@ -31,3 +31,8 @@ Feature: Papyrus marketing site at the root
     Given the Opportunities guide on the product site
     Then it distinguishes the available pilot from the planned newsroom inbox and agent access
     And it explains the search allowance and that editors post manually
+
+  Scenario: The guide distinguishes the working search pilot from the ranked inbox
+    Given the Opportunities guide on the product site
+    Then the guide shows how to open the deployed editor search
+    And the guide distinguishes search receipts from private ranked decisions
