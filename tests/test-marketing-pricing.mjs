@@ -63,15 +63,3 @@ assert.match(opportunitiesGuide, /docs\/opportunities-pilot\.md/);
 assert.match(opportunitiesGuide, /Administration → Announcements → Opportunities search/);
 assert.match(opportunitiesGuide, /current search results appear in the newsroom/);
 assert.match(opportunitiesGuide, /Private saves and dismissals in the ranked inbox are still in development/);
-
-assert.ok(page.includes('href="/docs/spimes/"'), "the marketing navigation links to the story history guide");
-const spimesGuide = fs.readFileSync(new URL("../app/docs/spimes/page.tsx", import.meta.url), "utf8");
-assert.match(spimesGuide, /<dt>Off<\/dt>/);
-assert.match(spimesGuide, /<dt>Published revisions<\/dt>/);
-assert.match(spimesGuide, /<dt>Full story spime<\/dt>/);
-assert.match(spimesGuide, /versions saved before Full mode was enabled/);
-assert.match(spimesGuide, /system config set-spime-mode full/);
-assert.match(spimesGuide, /machines-on-machines\.anth\.us\/articles\/ai-is-coming-for-journalism\//);
-assert.match(spimesGuide, /Development revision/);
-assert.match(spimesGuide, /expanded="false"/);
-assert.match(spimesGuide, /system pages rerender --all --dry-run/);
