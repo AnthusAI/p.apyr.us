@@ -14,24 +14,28 @@ export default function SpimesGuide() {
         <div className="pm-container">
           <a href="/">Papyrus home</a>
           <h1 className="pm-heading">Story spimes</h1>
-          <p className="pm-lede">Follow a story from its first retained draft through publication and later changes.</p>
+          <p className="pm-lede">A story spime is a public record of how a story took shape. Readers can follow retained drafts through publication and see what changed afterward.</p>
           <h2>Choose one history mode for your site</h2>
           <dl>
             <dt>Off</dt>
-            <dd>Readers see the story. Staff can still use the private newsroom history.</dd>
+            <dd>Readers see the story without a history panel or an Updated date derived from that history. Staff can still use the private newsroom history.</dd>
             <dt>Published revisions</dt>
             <dd>Readers see the original publication date, later public revisions, and recorded corrections.</dd>
             <dt>Full story spime</dt>
             <dd>Readers also see retained development versions through the currently published version, including versions saved before Full mode was enabled.</dd>
           </dl>
-          <h2>What a reader can trace</h2>
-          <p>Imagine a reporter saves a draft naming the source of a budget figure. An editor uses an AI tool to clarify the wording, then publishes the story. A later correction changes the figure. With Full mode, a reader can expand the earlier development entries and the correction to see the recorded times, attribution, and available comparisons of the copy and pictures.</p>
-          <p>AI attribution includes the tool and model when recorded. Interactive AI work can also show the operator’s approved public display name. Missing versions, pictures, or attribution are identified where the surviving record permits.</p>
-          <p>A draft saved after the current public version stays private until its development is part of a published version. Papyrus keeps private newsroom notes, ratings, and prompts out of the timeline. Publishers can still use the correction and sensitive-material suppression workflow.</p>
+          <h2>Try a full story spime</h2>
+          <p>Open <a href="https://machines-on-machines.anth.us/articles/ai-is-coming-for-journalism/">Vibe Journalism on Machines on Machines</a>. At the end of the article, open <strong>Story history</strong>, then a <strong>Development revision</strong>. The timeline runs newest first. The original publication entry marks where the story first became public. Earlier entries record saved work that led to publication.</p>
+          <p>Open a development entry with a comparison to see its before and after. Depending on the revision, a comparison can show changes to the text, public metadata, or pictures. Each entry can show when it happened, who made the change, and which AI product and model they used. An interactive AI edit can also show the operator’s approved public display name. The record can identify when a model version was unavailable or attribution was never recorded.</p>
+          <h2>What publication makes visible</h2>
+          <p>Full mode uses the retained story record through the currently published version. A draft ahead of that version stays private until it is part of a published version. Private newsroom notes, ratings, and prompts stay out of the reader timeline. A missing draft or picture can leave a gap in the comparisons.</p>
+          <p>A recorded correction identifies the affected published version and the correction date. It can include the reason, public evidence, and recorded approval. Editors can keep the correction visible while suppressing earlier comparisons that would expose sensitive material. The history lets readers inspect the changes the newsroom recorded. Checking the evidence for a claim still takes reading and reporting.</p>
           <h2>Set up story history</h2>
-          <p>On a Papyrus release that supports the mode setting, a site administrator chooses <code>off</code>, <code>published</code>, or <code>full</code> once. Ordinary story publication applies the setting. A story template controls the placement, format, and initial expansion. Full story spimes start collapsed. Detailed published revision histories start expanded. Readers can open or close the history in either mode.</p>
-          <pre><code>{"papyrus --site YOUR-SITE --auth iam system config set-spime-mode full"}</code></pre>
-          <p>Regenerate public pages and invalidate cached copies to apply a mode change to existing pages. The <a href="https://github.com/AnthusAI/Papyrus/blob/main/docs/story-spimes.md">operator guide</a> covers page regeneration, template examples, and corrections.</p>
+          <p>On a Papyrus release that supports this setting, a site administrator chooses <code>off</code>, <code>published</code>, or <code>full</code> for the whole publication. Ordinary publication applies the policy automatically. Regenerate existing public pages and invalidate their cached copies when changing modes.</p>
+          <pre><code>{"papyrus --site YOUR-SITE --auth iam system config set-spime-mode full\npapyrus --site YOUR-SITE --auth iam system pages rerender --all --dry-run\npapyrus --site YOUR-SITE --auth iam system pages rerender --all --run"}</code></pre>
+          <p>In the detailed layout, the Full timeline starts collapsed and Published revisions starts expanded. Individual entries start collapsed. A story template places the history and can override the timeline’s initial state. This Markus include always starts it collapsed.</p>
+          <pre><code>{'::include{kind="spime" mode="detailed" expanded="false"}'}</code></pre>
+          <p>The <a href="https://github.com/AnthusAI/Papyrus/blob/main/docs/story-spimes.md">operator guide</a> covers compact timelines, Python hooks, page refreshes, and the commands for recording corrections and suppressing sensitive material.</p>
         </div>
       </article>
     </main>

@@ -71,3 +71,7 @@ assert.match(spimesGuide, /<dt>Published revisions<\/dt>/);
 assert.match(spimesGuide, /<dt>Full story spime<\/dt>/);
 assert.match(spimesGuide, /versions saved before Full mode was enabled/);
 assert.match(spimesGuide, /system config set-spime-mode full/);
+assert.match(spimesGuide, /machines-on-machines\.anth\.us\/articles\/ai-is-coming-for-journalism\//);
+assert.match(spimesGuide, /Development revision/);
+assert.match(spimesGuide, /expanded="false"/);
+assert.match(spimesGuide, /system pages rerender --all --dry-run/);

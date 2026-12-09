@@ -41,4 +41,6 @@ Feature: Papyrus marketing site at the root
     Given the Spimes guide on the product site
     Then it describes Off, Published revisions, and Full story spime
     And it explains that the site-wide setting includes retained versions from before it was enabled
+    And it walks readers through a live development comparison on Machines on Machines
+    And it explains how a site template can set the initial expansion explicitly
     And the marketing navigation links to the guide
