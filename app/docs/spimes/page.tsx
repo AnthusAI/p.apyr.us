@@ -29,7 +29,7 @@ export default function SpimesGuide() {
           <p>AI attribution includes the tool and model when recorded. Interactive AI work can also show the operator’s approved public display name. Missing versions, pictures, or attribution are identified where the surviving record permits.</p>
           <p>A draft saved after the current public version stays private until its development is part of a published version. Papyrus keeps private newsroom notes, ratings, and prompts out of the timeline. Publishers can still use the correction and sensitive-material suppression workflow.</p>
           <h2>Set up story history</h2>
-          <p>On a Papyrus release that supports the mode setting, a site administrator chooses <code>off</code>, <code>published</code>, or <code>full</code> once. Ordinary story publication applies the setting. A story template controls the placement and format.</p>
+          <p>On a Papyrus release that supports the mode setting, a site administrator chooses <code>off</code>, <code>published</code>, or <code>full</code> once. Ordinary story publication applies the setting. A story template controls the placement, format, and initial expansion. Full story spimes start collapsed. Detailed published revision histories start expanded. Readers can open or close the history in either mode.</p>
           <pre><code>{"papyrus --site YOUR-SITE --auth iam system config set-spime-mode full"}</code></pre>
           <p>Regenerate public pages and invalidate cached copies to apply a mode change to existing pages. The <a href="https://github.com/AnthusAI/Papyrus/blob/main/docs/story-spimes.md">operator guide</a> covers page regeneration, template examples, and corrections.</p>
         </div>
