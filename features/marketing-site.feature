@@ -36,3 +36,9 @@ Feature: Papyrus marketing site at the root
     Given the Opportunities guide on the product site
     Then the guide shows how to open the deployed editor search
     And the guide distinguishes search receipts from private ranked decisions
+
+  Scenario: The product site explains site-wide story history
+    Given the Spimes guide on the product site
+    Then it describes Off, Published revisions, and Full story spime
+    And it explains that the site-wide setting includes retained versions from before it was enabled
+    And the marketing navigation links to the guide
