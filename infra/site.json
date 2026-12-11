@@ -34,6 +34,10 @@
     "prospectusAccountsApiStageArn": "arn:aws:execute-api:us-east-1:712236451410:bnh9mctvo9/api",
     "cliRemoteLogin": true
   },
+  "email": {
+    "mode": "managed",
+    "sendingDomain": "mail.p.apyr.us"
+  },
   "chat": {
     "enabled": true,
     "modelKeyParameter": "/papyrus/p-apyr-us/openai-api-key",
