@@ -9,18 +9,9 @@
     "accountId": "712236451410",
     "region": "us-east-1"
   },
-  "hostedZoneId": "Z10285921B1G7MVRV06W9",
   "papyrusVersion": "6.9.0",
   "cms": {
-    "domainName": "apyr.us",
-    "domainPrefix": "p",
-    "stagingDomainPrefix": "p-staging",
-    "redirects": [
-      {
-        "source": "apyr.us",
-        "status": 301
-      }
-    ],
+    "siteOrigin": "https://p.apyr.us",
     "cognitoDomainPrefix": "papyrus-p-apyr-us",
     "applyCognitoDomainPrefix": true,
     "environment": {
