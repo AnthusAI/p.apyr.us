@@ -27,3 +27,7 @@ This repository holds only what is specific to the Papyrus product site and news
 - No line-level comments. Use long, clear names.
 - Gherkin first for any behavior change.
 - Do not read or write a `project/` Kanbus directory directly; use `kbs`.
+
+## Figures
+
+The figure design system (Papyrus Figures) lives in `design/figures/design-system/`, in Papyrus's native layout: `tokens.json` is the source, `figures.json` maps figure roles to tokens, `README.md` and `components/*/README.md` are the guide agents read (`papyrus figures design show --guide`), and `fonts/` holds the TTF faces the renderer embeds. It is a fork of Machines on Machines Figures with this site's fonts and colours; the matching Claude Design System artifact is https://claude.ai/artifact/5Mq3ZjFHq4vfitWiYvtoNY. The `design-system` job in `.github/workflows/deploy.yml` publishes it to the newsroom after each deploy (`papyrus figures publish-design-system`).
