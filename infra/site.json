@@ -12,6 +12,7 @@
   "papyrusVersion": "6.9.0",
   "cms": {
     "siteOrigin": "https://p.apyr.us",
+    "stagingSiteOrigin": "https://staging.p.apyr.us",
     "cognitoDomainPrefix": "papyrus-p-apyr-us",
     "applyCognitoDomainPrefix": true,
     "environment": {
