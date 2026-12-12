@@ -63,3 +63,18 @@ assert.match(opportunitiesGuide, /docs\/opportunities-pilot\.md/);
 assert.match(opportunitiesGuide, /Administration → Announcements → Opportunities search/);
 assert.match(opportunitiesGuide, /current search results appear in the newsroom/);
 assert.match(opportunitiesGuide, /Private saves and dismissals in the ranked inbox are still in development/);
+
+assert.ok(page.includes('href="/docs/scheduled-publishing/"'), "the marketing navigation links to the scheduled publishing guide");
+const scheduledGuide = fs.readFileSync(new URL("../app/docs/scheduled-publishing/page.tsx", import.meta.url), "utf8");
+assert.match(scheduledGuide, /Suggested times/);
+assert.match(scheduledGuide, /The schedule view/);
+assert.match(scheduledGuide, /papyrus stories times suggest/);
+assert.match(scheduledGuide, /papyrus announcements settings show/);
+assert.match(scheduledGuide, /papyrus announcements threads create/);
+assert.match(scheduledGuide, /on your own X account/);
+assert.match(scheduledGuide, /bring your own X developer app/);
+assert.match(scheduledGuide, /there is no default/);
+assert.match(scheduledGuide, /pause switch/);
+assert.match(scheduledGuide, /Only a person turns announcements on/);
+for (const retiredName of ["papyrus threads ", "papyrus settings show", "announcements list"]) assert.ok(!scheduledGuide.includes(retiredName), `${retiredName} is not a command`);
+console.log("scheduled publishing guide: ok");
