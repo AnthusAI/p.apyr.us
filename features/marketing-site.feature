@@ -36,3 +36,10 @@ Feature: Papyrus marketing site at the root
     Given the Opportunities guide on the product site
     Then the guide shows how to open the deployed editor search
     And the guide distinguishes search receipts from private ranked decisions
+
+  Scenario: The product site explains scheduled publishing and automated announcements
+    Given the scheduled publishing guide on the product site
+    Then it explains choosing a time, suggested times and the schedule view
+    And it explains that announcements post on the publisher's own X account, only for Stories that meet the publisher's bar, within a budget the publisher sets, with a pause switch
+    And it names only commands the Papyrus command line has, under "papyrus announcements" and "papyrus stories"
+    And the marketing navigation links to it
