@@ -1,0 +1,19 @@
+{
+  "region": "us-east-1",
+  "root": "../..",
+  "pipelineCheck": false,
+  "changeSetPrefix": "p-apyr-us-edge-local-",
+  "stacks": [
+    {
+      "name": "papyrus-edge-p-apyr-us",
+      "template": "infra/edge/p-apyr-us-edge.yaml",
+      "paths": ["infra/edge/"],
+      "capabilities": [],
+      "tags": {},
+      "parameters": {},
+      "lookups": { "HostedZoneId": { "hostedZone": "apyr.us" } },
+      "keepPrevious": true,
+      "callerCredentials": true
+    }
+  ]
+}

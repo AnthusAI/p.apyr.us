@@ -9,9 +9,10 @@
     "accountId": "712236451410",
     "region": "us-east-1"
   },
-  "papyrusVersion": "5.144.0",
+  "papyrusVersion": "6.14.1",
   "cms": {
     "siteOrigin": "https://p.apyr.us",
+    "stagingSiteOrigin": "https://staging.p.apyr.us",
     "cognitoDomainPrefix": "papyrus-p-apyr-us",
     "applyCognitoDomainPrefix": true,
     "environment": {

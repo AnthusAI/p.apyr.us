@@ -48,6 +48,8 @@ export default defineSite({
         "http://localhost:3001/newsroom",
         "https://p.apyr.us/",
         "https://p.apyr.us/newsroom",
+        "https://staging.p.apyr.us/",
+        "https://staging.p.apyr.us/newsroom",
         "https://p-staging.apyr.us/",
         "https://p-staging.apyr.us/newsroom",
         "https://staging.ds6yswxui41yi.amplifyapp.com/",
