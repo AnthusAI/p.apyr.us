@@ -13,6 +13,14 @@ Parameters:
   StagingHost:
     Type: String
     Default: p-staging.apyr.us
+    Description: The first staging host name. It stays a second alias of the staging distribution, serving the same staging site (no redirect).
+  StagingSiteHost:
+    Type: String
+    Default: staging.p.apyr.us
+    Description: The staging host (cms.stagingSiteOrigin in infra/site.json). The stack's certificate, the staging distribution alias and the DNS alias records use it.
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+    Description: The apyr.us Route 53 zone in this account. ACM writes its validation records there and the stack writes the staging alias records. Looked up by name by the local operator (infra/edge/stacks.json); later updates keep the stored value.
   ApexHost:
     Type: String
     Default: apyr.us
@@ -237,17 +245,28 @@ Resources:
           FunctionAssociations:
             - EventType: viewer-request
               FunctionARN: !GetAtt ForwardHostFunction.FunctionARN
+  StagingCertificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref StagingSiteHost
+      SubjectAlternativeNames: [!Ref StagingHost]
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref StagingSiteHost
+          HostedZoneId: !Ref HostedZoneId
+        - DomainName: !Ref StagingHost
+          HostedZoneId: !Ref HostedZoneId
   StagingDistribution:
     Type: AWS::CloudFront::Distribution
     Properties:
       DistributionConfig:
         Enabled: true
-        Comment: p-staging.apyr.us staging
-        Aliases: [!Ref StagingHost]
+        Comment: !Sub '${StagingSiteHost} staging'
+        Aliases: [!Ref StagingSiteHost, !Ref StagingHost]
         HttpVersion: http2and3
         IPV6Enabled: true
         ViewerCertificate:
-          AcmCertificateArn: !Ref CertificateArn
+          AcmCertificateArn: !Ref StagingCertificate
           SslSupportMethod: sni-only
           MinimumProtocolVersion: TLSv1.2_2021
         Origins:
@@ -266,6 +285,24 @@ Resources:
           FunctionAssociations:
             - EventType: viewer-request
               FunctionARN: !GetAtt ForwardHostFunction.FunctionARN
+  StagingSiteAliasIPv4:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Sub '${StagingSiteHost}.'
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt StagingDistribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+  StagingSiteAliasIPv6:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Sub '${StagingSiteHost}.'
+      Type: AAAA
+      AliasTarget:
+        DNSName: !GetAtt StagingDistribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
   ReaderDistribution:
     Type: AWS::CloudFront::Distribution
     DeletionPolicy: Retain
@@ -306,5 +343,7 @@ Outputs:
     Value: !Ref ProductionDistribution
   StagingDistributionId:
     Value: !Ref StagingDistribution
+  StagingCertificateArn:
+    Value: !Ref StagingCertificate
   ReaderDistributionId:
     Value: !Ref ReaderDistribution
