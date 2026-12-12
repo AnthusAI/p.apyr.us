@@ -9,7 +9,7 @@
     "accountId": "712236451410",
     "region": "us-east-1"
   },
-  "papyrusVersion": "6.14.1",
+  "papyrusVersion": "6.18.0",
   "cms": {
     "siteOrigin": "https://p.apyr.us",
     "stagingSiteOrigin": "https://staging.p.apyr.us",
