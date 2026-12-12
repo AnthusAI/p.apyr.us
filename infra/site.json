@@ -9,18 +9,9 @@
     "accountId": "712236451410",
     "region": "us-east-1"
   },
-  "hostedZoneId": "Z10285921B1G7MVRV06W9",
-  "papyrusVersion": "5.109.0",
+  "papyrusVersion": "5.144.0",
   "cms": {
-    "domainName": "apyr.us",
-    "domainPrefix": "p",
-    "stagingDomainPrefix": "p-staging",
-    "redirects": [
-      {
-        "source": "apyr.us",
-        "status": 301
-      }
-    ],
+    "siteOrigin": "https://p.apyr.us",
     "cognitoDomainPrefix": "papyrus-p-apyr-us",
     "applyCognitoDomainPrefix": true,
     "environment": {
@@ -33,6 +24,10 @@
     },
     "prospectusAccountsApiStageArn": "arn:aws:execute-api:us-east-1:712236451410:bnh9mctvo9/api",
     "cliRemoteLogin": true
+  },
+  "email": {
+    "mode": "managed",
+    "sendingDomain": "mail.p.apyr.us"
   },
   "chat": {
     "enabled": true,
